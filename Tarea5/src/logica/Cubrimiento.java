@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
 
+import algoritmos.*;
+
 public class Cubrimiento {
 	
 	public static void main(String [] args) throws Exception {
@@ -61,7 +63,8 @@ public class Cubrimiento {
 		//seleccion algoritmo
 		
 		if(algo.equals("1")) {
-			
+			Algoritmo1 alg = new Algoritmo1(cantNodos, source, dest);
+			cubrimiento = alg.run();
 		}
 		
 	}
