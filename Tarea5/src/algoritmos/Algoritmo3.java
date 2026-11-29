@@ -20,5 +20,44 @@ public class Algoritmo3 {
 		Random rand = new Random();
 		boolean[] best = null;
 		int bestSize = 0;
+		
+		for (int i = 0; i < 20; i++) { //iteraciones
+			boolean[] cubierto = new boolean[cantNodos];	
+			
+			int[] orden = new int[source.length];
+			
+			for(int j = (orden.length - 1); i > 0; i--) {
+				
+				int k = rand.nextInt(i+1);
+				
+				int temp = orden[j];
+				orden[j] = orden[k];
+				orden[k] = temp;
+			}
+			
+			int size = 0; 
+			
+			for(int n = 0; n < orden.length; n++) {
+				int u = source[orden[n]];
+				int v = dest[orden[n]];
+				
+				if(!cubierto[u] && !cubierto[v]) {
+					if(rand.nextBoolean()) {
+						cubierto[u] = true;
+					}
+					else {
+						cubierto[v] = true;
+					}
+					size++;
+				}
+			}
+			
+			if(best == null || size < bestSize) {
+				best = cubierto;
+				bestSize = size; 
+			}
+		}
+		
+		return best;
 	}
 }
