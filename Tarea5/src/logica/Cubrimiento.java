@@ -18,19 +18,52 @@ public class Cubrimiento {
 		String line = br.readLine();
 		
 		while(line != null) {
-			if(!line.trim().equals(" ")) {
-				String[] partes = line.split("\t");
+			String[] partes = line.split("\t");
 				
-				int source = Integer.parseInt(partes[0]);
-				sourceList.add(source);
-				int dest = Integer.parseInt(partes[1]);
-				destList.add(dest);
+			int source = Integer.parseInt(partes[0]);
+			sourceList.add(source);
+			int dest = Integer.parseInt(partes[1]);
+			destList.add(dest);
 				
-				line = br.readLine();
-			}
-			
-			br.close();
+			line = br.readLine();
 		}
+		
+		br.close();
+		
+		int max = 0;
+		
+		for(int i = 0; i < sourceList.size(); i++) {
+			if(sourceList.get(i) > max) {
+				max = sourceList.get(i);
+			}
+			if(destList.get(i) > max) {
+				max = destList.get(i);
+			}
+		}
+		
+		int cantNodos = max + 1;
+		int numEjes = sourceList.size();
+		
+		int[] source = new int[numEjes];
+		int[] dest = new int[numEjes];
+		
+		for(int i = 0; i < numEjes; i++) {
+			source[i] = sourceList.get(i);
+			dest[i] = destList.get(i);
+		}
+		
+		boolean[] cubrimiento = null;
+		
+		//tiempo de ejecucion
+		
+		long startTime = System.currentTimeMillis();
+		
+		//seleccion algoritmo
+		
+		if(algo.equals("1")) {
+			
+		}
+		
 	}
 	
 }
