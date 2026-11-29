@@ -26,9 +26,13 @@ public class Algoritmo3 {
 			
 			int[] orden = new int[source.length];
 			
-			for(int j = (orden.length - 1); i > 0; i--) {
+			for(int j = 0; j < orden.length; j++) {
+				orden[j] = j;
+			}
+			
+			for(int j = (orden.length - 1); j > 0; j--) {
 				
-				int k = rand.nextInt(i+1);
+				int k = rand.nextInt(j+1);
 				
 				int temp = orden[j];
 				orden[j] = orden[k];
