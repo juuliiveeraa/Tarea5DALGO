@@ -66,6 +66,32 @@ public class Cubrimiento {
 			Algoritmo1 alg = new Algoritmo1(cantNodos, source, dest);
 			cubrimiento = alg.run();
 		}
+		else if(algo.equals("2")) {
+			Algoritmo2 alg = new Algoritmo2(cantNodos, source, dest);
+			cubrimiento = alg.run();
+		}
+		else if(algo.equals("3")) {
+			Algoritmo3 alg = new Algoritmo3(cantNodos, source, dest);
+			cubrimiento = alg.run();
+		}
+		else if(algo.equals("4")) {
+			Algoritmo4 alg = new Algoritmo4(cantNodos, source, dest);
+			cubrimiento = alg.run();
+		}
+		
+		long endTime = System.currentTimeMillis();
+		
+		int size = 0;
+		System.out.println("Vértices del cubrimiento");
+		for(int i = 0; i < cubrimiento.length; i++) {
+			if(cubrimiento[i]) {
+				System.out.println(i + " ");
+				size++;
+			}
+		}
+		Long tiempo = endTime - startTime;
+		System.out.println("Tamaño: " + size);
+		System.out.println("Tiempo: " + tiempo + " ms");
 		
 	}
 	
