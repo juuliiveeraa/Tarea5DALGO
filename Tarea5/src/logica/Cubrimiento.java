@@ -56,7 +56,6 @@ public class Cubrimiento {
 		
 		boolean[] cubrimiento = null;
 		
-		//tiempo de ejecucion
 		
 		long startTime = System.currentTimeMillis();
 		
